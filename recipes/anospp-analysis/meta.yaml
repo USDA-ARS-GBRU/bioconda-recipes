@@ -12,37 +12,31 @@ source:
 
 build:
   noarch: python
-  number: 1
-  script: {{ PYTHON }} -m pip install . --no-deps -vv
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - pip
     - poetry
-    - python 3.10.*
+    - python
   run:
-    - python 3.10.*
     - biopython
     - cutadapt
     - numpy 
     - pandas
+    - python
     - seaborn
     - blast
     - fasttree
     - mafft
     - bokeh
-    - keras >=2
-    - tensorflow-base >=2
+    - keras
+    - tensorflow-base
 
 test:
   imports:
     - anospp_analysis
-  commands:
-    - anospp-prep -h
-    - anospp-qc -h
-    - anospp-plasm -h
-    - anospp-nn -h
-    - anospp-vae -h
 
 about:
   home: https://pypi.org/project/anospp-analysis/

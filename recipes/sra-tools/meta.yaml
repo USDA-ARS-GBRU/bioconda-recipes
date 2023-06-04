@@ -12,11 +12,12 @@ source:
   folder: sra-tools
 
 build:
-  number: 1
+  number: 0
   skip: True # [osx]
 
 requirements:
   build:
+    - {{ compiler('c') }}
     - {{ compiler('cxx') }}
     - make
     - cmake
